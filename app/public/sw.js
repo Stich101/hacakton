@@ -1,6 +1,9 @@
-const CACHE_VERSION = 'agropulse-uz-v11-offline'
-const SHELL_URLS = ['/', '/index.html', '/manifest.webmanifest']
+const CACHE_VERSION = 'agropulse-uz-v12-offline'
+// Derive the deployment base (e.g. '/hacakton/') so the worker also works from a sub-path host.
+const BASE = new URL(self.registration.scope).pathname
+const SHELL_URLS = [BASE, `${BASE}index.html`, `${BASE}manifest.webmanifest`]
 const API_OFFLINE_PREFIXES = ['/api/pastures', '/api/health', '/api/visits', '/api/fx/cbu']
+const STATIC_PREFIXES = ['assets/', 'panoramas/', 'samples/', 'models/', 'textures/', 'audio/']
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -33,7 +36,7 @@ self.addEventListener('fetch', (event) => {
           caches.open(CACHE_VERSION).then((c) => c.put(request, copy)).catch(() => {})
           return res
         })
-        .catch(() => caches.match('/index.html').then((r) => r || caches.match('/'))),
+        .catch(() => caches.match(`${BASE}index.html`).then((r) => r || caches.match(BASE))),
     )
     return
   }
@@ -56,11 +59,7 @@ self.addEventListener('fetch', (event) => {
   }
 
   // Static JS/CSS/images: cache-first / network fallback and populate cache
-  if (
-    url.pathname.startsWith('/assets/') ||
-    url.pathname.startsWith('/panoramas/') ||
-    url.pathname.startsWith('/samples/')
-  ) {
+  if (STATIC_PREFIXES.some((p) => url.pathname.startsWith(`${BASE}${p}`))) {
     event.respondWith(
       caches.match(request).then(
         (cached) =>
