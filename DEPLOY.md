@@ -44,9 +44,12 @@ Free plan notes:
 
 ## 3. Connect the two
 
-Set the Pages build to the Render URL, either as the repository variable `VITE_API_BASE`
-(recommended — no code change) or by editing the `VITE_API_BASE` value in the workflow, then
-re-run the workflow (Actions → *Deploy app to GitHub Pages* → Run workflow).
+The backend is live at `https://agropulse-uz-api.onrender.com` and the workflow already builds the
+frontend against it (the `VITE_API_BASE` fallback in `.github/workflows/deploy-pages.yml`).
+
+To point the frontend at a different backend, set the repository variable `VITE_API_BASE`
+(Settings → Secrets and variables → Actions → Variables) — it overrides the default — and re-run the
+workflow (Actions → *Deploy app to GitHub Pages* → Run workflow).
 
 The backend must list the Pages origin in `CORS_ORIGINS`. `render.yaml` already sets
 `https://stich101.github.io`; add more origins comma-separated if you use a custom domain.
