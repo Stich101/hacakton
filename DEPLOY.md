@@ -17,11 +17,14 @@ Every push to `main` that touches `app/**` runs the workflow, builds with `VITE_
 and publishes `app/dist`.
 
 - URL: <https://stich101.github.io/hacakton/>
+- The repository's Pages source must be **GitHub Actions** (`build_type: workflow`), not
+  *Deploy from a branch*. With the branch source, Jekyll renders `README.md` as the homepage and
+  overwrites the app on every push.
 - `VITE_API_BASE` comes from the repository variable of the same name
   (Settings → Secrets and variables → Actions → Variables). When it is empty the app calls `/api`
   on its own origin, which only works behind the dev proxy.
 - `app/scripts/spa-fallback.mjs` copies `index.html` to `404.html` so deep links such as
-  `/hacakton/map` still boot the router.
+  `/hacakton/map` still boot the router (Pages answers them with a 404 status but the app renders).
 
 ## 2. Backend — Render (one-time, ~2 minutes)
 
