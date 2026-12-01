@@ -6,6 +6,7 @@ import { Canvas, useFrame } from '@react-three/fiber'
 import { OrbitControls, Stars, useTexture } from '@react-three/drei'
 import * as THREE from 'three'
 import { Scene3DBoundary } from './Scene3DBoundary'
+import { asset } from '../../lib/asset'
 import { StudioRig3D } from './StudioRig3D'
 
 
@@ -67,7 +68,7 @@ function EarthAndUzbekistan() {
     '/textures/earth_normal_2k.jpg',
     '/textures/earth_specular_2k.png',
     '/textures/earth_clouds_1k.png',
-  ])
+  ].map(asset))
 
   const uzPos = useMemo(() => latLonToVec3(41.38, 64.58, 1.48), [])
   const uzQuat = useMemo(() => {

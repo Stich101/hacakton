@@ -36,6 +36,7 @@ import { formatWaterStatus } from '../lib/formatLabels'
 import { exportPasturePassport } from '../lib/passport'
 import { openOfficialAuditPdf } from '../lib/pdfReport'
 import { usePrefs } from '../lib/prefs'
+import { asset } from '../lib/asset'
 import { useApp } from '../lib/store'
 import { buildShepherdBriefingText, useVoiceShepherd } from '../lib/voiceBriefing'
 
@@ -159,7 +160,7 @@ export function PasturePanel() {
   const d = selectedDetail
   const ndviColor = d.ndvi >= 0.48 ? '#2fb880' : d.ndvi >= 0.25 ? '#d89b3c' : '#d95d4a'
   const activeSummary = index.pastures.find((p) => p.id === selectedId)
-  const panoSrc = d.panorama ?? activeSummary?.panorama ?? '/panoramas/zaamin_alpine_360.jpg'
+  const panoSrc = asset(d.panorama ?? activeSummary?.panorama ?? '/panoramas/zaamin_alpine_360.jpg')
   const activeMonthStr = monthName(monthIndex)
 
   if (!panelOpen) {

@@ -23,6 +23,7 @@ import { useAssistant } from '../lib/chat'
 import { getFriendlyVoiceName } from '../lib/formatLabels'
 import type { Lang } from '../lib/i18n'
 import { defaultTtsEngineForLang, usePrefs, type TtsEngine } from '../lib/prefs'
+import { asset } from '../lib/asset'
 import { speech } from '../lib/speech'
 import { useApp } from '../lib/store'
 
@@ -141,7 +142,7 @@ export function SettingsPage() {
       '/panoramas/aidar_shore_360.jpg',
       '/panoramas/nuratau_steppe_360.jpg',
       '/panoramas/khorezm_oasis_360.jpg',
-    ]
+    ].map((u) => (u.startsWith('/api') ? `${API}${u}` : asset(u)))
     if (!('caches' in window)) {
       setCaching(false)
       setCacheOk(false)

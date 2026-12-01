@@ -28,6 +28,7 @@ import { getFriendlyVoiceName } from '../lib/formatLabels'
 import type { Lang } from '../lib/i18n'
 import { usePrefs } from '../lib/prefs'
 import { useApp } from '../lib/store'
+import { asset } from '../lib/asset'
 import { tourSfx } from '../lib/tourSfx'
 import { NuraRobot3D, preloadNuraModel, type NuraEmotion, type NuraGesture } from './three/NuraRobot3D'
 
@@ -1101,7 +1102,7 @@ export function DemoTourOverlay({
         if (key === 'ending' || key === 'farewell') {
           const staticEng = engine === 'cheerful' ? 'cheerful' : 'edge'
           try {
-            const sr = await fetch(`/audio/nura/${staticEng}/${lang}/${key}.mp3`)
+            const sr = await fetch(asset(`/audio/nura/${staticEng}/${lang}/${key}.mp3`))
             const ct = (sr.headers.get('content-type') || '').toLowerCase()
             if (sr.ok && !ct.includes('html')) {
               const sb = await sr.blob()

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import * as THREE from 'three'
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js'
+import { asset } from '../../lib/asset'
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js'
 
 export type NuraEmotion =
@@ -49,7 +50,7 @@ export interface NuraRobotProps {
   height?: number
 }
 
-const NURA_GLB_URL = '/models/nura.glb'
+const NURA_GLB_URL = asset('/models/nura.glb')
 
 // Exact part classification for the 28-part segmented EVE/NURA GLB (`tripo_part_0..27`)
 const HEAD_SHELL_PART = 'tripo_part_0'

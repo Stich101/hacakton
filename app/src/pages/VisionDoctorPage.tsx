@@ -17,6 +17,7 @@ import {
 import { CinematicPageIntro, SpotlightCard } from '../components/KineticUI'
 import { api, type VisionAnalyzeResult, type VisionCvMetrics } from '../lib/api'
 import { usePrefs } from '../lib/prefs'
+import { asset } from '../lib/asset'
 import { useApp } from '../lib/store'
 
 interface SamplePreset {
@@ -32,21 +33,21 @@ const SAMPLE_PRESETS: SamplePreset[] = [
     id: 'zaamin',
     label: 'Zaamin Lush Meadow',
     pastureId: 'zaamin_alpine',
-    url: '/samples/zaamin_meadow.jpg',
+    url: asset('/samples/zaamin_meadow.jpg'),
     subtitle: 'Healthy Festuca & wild clover quadrat',
   },
   {
     id: 'kyzylkum',
     label: 'Kyzylkum Steppe',
     pastureId: 'central_kyzylkum',
-    url: '/samples/kyzylkum_steppe.jpg',
+    url: asset('/samples/kyzylkum_steppe.jpg'),
     subtitle: 'Semi-arid Artemisia & Izen shrubland',
   },
   {
     id: 'ustyurt',
     label: 'Ustyurt Saline Crust',
     pastureId: 'ustyurt_muynak',
-    url: '/samples/ustyurt_saline.jpg',
+    url: asset('/samples/ustyurt_saline.jpg'),
     subtitle: 'Degraded cracked crust & sparse stubble',
   },
 ]
@@ -163,7 +164,7 @@ export function VisionDoctorPage() {
   const [activePreset, setActivePreset] = useState<string>('zaamin')
   const [searchParams] = useSearchParams()
   const rawView = searchParams.get('view')
-  const [previewUrl, setPreviewUrl] = useState<string>('/samples/zaamin_meadow.jpg')
+  const [previewUrl, setPreviewUrl] = useState<string>(asset('/samples/zaamin_meadow.jpg'))
   const [heatmapUrl, setHeatmapUrl] = useState<string>('')
   const [viewMode, setViewMode] = useState<'wipe' | 'split' | 'original' | 'heatmap'>(
     rawView === 'original' || rawView === 'heatmap' || rawView === 'wipe' || rawView === 'split' ? rawView : 'wipe',
@@ -222,7 +223,7 @@ export function VisionDoctorPage() {
           el.crossOrigin = 'anonymous'
           el.onload = () => resolve(el)
           el.onerror = () => reject(new Error('Could not decode quadrat image'))
-          el.src = '/samples/zaamin_meadow.jpg'
+          el.src = asset('/samples/zaamin_meadow.jpg')
         })
         if (!alive) return
         const { cv, heatmapDataUrl } = processQuadratCanvas(img)

@@ -31,6 +31,7 @@ import { Panorama360Viewer, type PanoHotspot } from '../components/three/Panoram
 import { type PastureSummary } from '../lib/api'
 import { formatConditionLabel, formatWaterStatus } from '../lib/formatLabels'
 import { usePrefs } from '../lib/prefs'
+import { asset } from '../lib/asset'
 import { useApp } from '../lib/store'
 import { buildShepherdBriefingText, useVoiceShepherd } from '../lib/voiceBriefing'
 
@@ -148,8 +149,8 @@ export function Field360Page() {
 
   // Pick the real 360° equirectangular panorama & yaw offset for the active pasture + paddock step
   const panoramaUrl = useMemo(() => {
-    if (fieldMode === 'challenge' && secretPasture?.panorama) return secretPasture.panorama
-    return selectedDetail?.panorama ?? activeSummary?.panorama ?? '/panoramas/zaamin_alpine_360.jpg'
+    if (fieldMode === 'challenge' && secretPasture?.panorama) return asset(secretPasture.panorama)
+    return asset(selectedDetail?.panorama ?? activeSummary?.panorama ?? '/panoramas/zaamin_alpine_360.jpg')
   }, [fieldMode, secretPasture, selectedDetail, activeSummary])
 
   const panoramaYaw = useMemo(() => {

@@ -4,6 +4,7 @@ import { DRACOLoader, type GLTFLoader } from 'three-stdlib'
 import wasm from 'three/examples/jsm/libs/draco/gltf/draco_decoder.wasm?url'
 import wrapper from 'three/examples/jsm/libs/draco/gltf/draco_wasm_wrapper.js?url'
 import fallback from 'three/examples/jsm/libs/draco/gltf/draco_decoder.js?url'
+import { asset } from '../../lib/asset'
 
 // Resolve Draco's fixed filenames to Vite's local, versioned assets.
 const files: Record<string, string> = {
@@ -17,5 +18,5 @@ const decoder = new DRACOLoader(manager)
 const configure = (loader: GLTFLoader) => loader.setDRACOLoader(decoder)
 
 export function useLandsat() {
-  return useGLTF('/models/Landsat8.glb', false, true, configure)
+  return useGLTF(asset('/models/Landsat8.glb'), false, true, configure)
 }

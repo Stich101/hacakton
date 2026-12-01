@@ -4,6 +4,7 @@
  * loop-clean AudioBuffer playback (/audio/bgm-agropulse-ambient.mp3),
  * high-frequency cooldowns, visibility pause/resume, and zero API-key operation.
  */
+import { asset } from './asset'
 
 const BGM_DEFAULT_GAIN = 0.16
 const BGM_DUCKED_GAIN = 0.042
@@ -115,7 +116,7 @@ class TourSfxEngine {
   private async loadBgmBuffer(ctx: AudioContext): Promise<AudioBuffer | null> {
     if (this.bgmBuffer) return this.bgmBuffer
     if (!this.bgmLoading) {
-      this.bgmLoading = fetch('/audio/bgm-agropulse-ambient.mp3')
+      this.bgmLoading = fetch(asset('/audio/bgm-agropulse-ambient.mp3'))
         .then((r) => (r.ok ? r.arrayBuffer() : null))
         .then((ab) => (ab ? ctx.decodeAudioData(ab) : null))
         .then((decoded) => {

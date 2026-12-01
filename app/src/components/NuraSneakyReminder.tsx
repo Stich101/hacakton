@@ -4,6 +4,7 @@ import { Play, Sparkles, X } from 'lucide-react'
 import { API } from '../lib/api'
 import type { Lang } from '../lib/i18n'
 import { usePrefs } from '../lib/prefs'
+import { asset } from '../lib/asset'
 import { tourSfx } from '../lib/tourSfx'
 import { NuraRobot3D, preloadNuraModel } from './three/NuraRobot3D'
 
@@ -144,7 +145,7 @@ export function NuraSneakyReminder({ introDone, tourActive, onLaunchTour }: Nura
       const l = langRef.current || 'en'
       const eng = engineRef.current || (l === 'uz' ? 'gemini' : l === 'ru' ? 'cheerful' : 'edge')
       const fallbackStatic = eng === 'cheerful' ? '/audio/nura/cheerful/' + l + '/reminder.mp3' : `/audio/nura/edge/${l}/reminder.mp3`
-      for (const candidate of [`/audio/nura/${eng}/${l}/reminder.mp3`, fallbackStatic, `/audio/nura/edge/${l}/reminder.mp3`]) {
+      for (const candidate of [asset(`/audio/nura/${eng}/${l}/reminder.mp3`), asset(fallbackStatic), asset(`/audio/nura/edge/${l}/reminder.mp3`)]) {
         try {
           const r = await fetch(candidate)
           const ct = (r.headers.get('content-type') || '').toLowerCase()
