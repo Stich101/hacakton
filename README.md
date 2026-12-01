@@ -1,33 +1,49 @@
-# Urban Heat Lab
+# AgroPulse Uzbekistan
 
-An evidence-led urban heat island (UHI) web application: explore land-surface temperature
-across a city, compare locations side by side, inspect street-level context, and plan cooler
-places. Includes a 3D talking companion (GENKUB) with speech, subtitles and pointer gaze.
+A rangeland digital twin for Uzbekistan: 24 pasture zones with seasonal condition readings,
+a rotational-grazing planner, side-by-side pasture comparison, 3D terrain and 360° field
+panoramas, satellite/soil telemetry and a speaking field assistant.
 
-> **Status:** hackathon demo. Thermal values are synthetic preview data (`tashkent-preview@1`)
-> until official organizer datasets arrive. See `handoff/STATUS.md` for the current build
-> state, verified checks and open external blockers.
+> **Live frontend:** <https://stich101.github.io/hacakton/> — the static build is public, but the
+> data comes from the FastAPI backend, which must be deployed separately (see [`DEPLOY.md`](DEPLOY.md)).
+> Without a connected API the app shows *"Seasonal readings are unavailable."*
+
+> **Data status:** `uz-pasture-v2.0`, flagged `demo`. Readings are modelled preview values, not
+> official measurements. The app states this in-product on *Data & Sources*.
+
+## Features
+
+| Route | What it does |
+| --- | --- |
+| `/` | Overview: national pasture atlas, seasonal readings, herd and climate tiles |
+| `/conditions` | Per-pasture condition detail (NDVI, biomass, water, soil) with provenance |
+| `/planner` | Rotational grazing plan, livestock and head-count simulation, economics |
+| `/compare` | Two pastures side by side for the selected month |
+| `/lab` | 3D terrain lab over the DEM |
+| `/field` | 360° field panoramas per zone |
+| `/vision` | Photo-based pasture diagnosis (Gemini vision, optional) |
+| `/hub` | Climate and herd analytics, innovation endpoints |
+| `/sources` | Dataset version, coverage and source disclosures |
 
 ## Stack
 
 | Part | Technology |
 | --- | --- |
 | Frontend | React 19 + TypeScript, Vite, MapLibre GL, react-three-fiber / Three.js, `motion` |
-| Backend | FastAPI (Python), pytest |
-| AI / voice | Groq or Gemini (LLM, vision, STT), Edge Neural TTS (active), ElevenLabs adapter (prepared) |
-| Data | OpenStreetMap, OpenFreeMap tiles, Wikimedia Commons street imagery, NASA FIRMS / Copernicus (optional) |
+| Backend | FastAPI (Python 3.13), pytest, SSE streaming for the assistant |
+| AI / voice | Gemini (chat, vision, STT), Edge Neural TTS (default), optional ElevenLabs/Fish adapters |
+| Data | OpenStreetMap / satellite tiles, local pasture dataset, optional NASA FIRMS, Copernicus, Pl@ntNet |
 
 ## Layout
 
 ```
-app/        Vite + React frontend (2D analysis, city 3D, street explorer, planner)
-server/     FastAPI backend (datasets, point-context, assistant, TTS/STT, tools)
-agents/     agent assignments for the build
+app/        Vite + React frontend (atlas, conditions, planner, 3D lab, field 360, vision)
+server/     FastAPI backend (dataset, simulations, assistant, TTS/STT, integrations)
+agents/     agent assignments used to build the project
 brief/      product brief
 research/   source and resource notes
 qa/         acceptance criteria + verification evidence
 handoff/    status, feature matrix and continuity notes
-assets/     shared assets
 ```
 
 ## Run locally
@@ -39,11 +55,11 @@ cd server
 python -m venv .venv
 .venv/Scripts/activate        # Windows;  source .venv/bin/activate on macOS/Linux
 pip install -r requirements.txt
-cp ../.env.example .env       # fill in the keys you have; all are optional for the demo
+cp ../.env.example .env       # every key is optional; without GEMINI_API_KEY the assistant is a test double
 uvicorn app.main:app --reload --port 8000
 ```
 
-Frontend:
+Frontend (proxies `/api` to `:8000`):
 
 ```bash
 cd app
@@ -55,17 +71,16 @@ npm run dev                   # http://localhost:5173
 
 ```bash
 cd server && .venv/Scripts/python -m pytest -q      # backend suite
-cd app && npm run lint && npm run build             # lint + production build
+cd app && npm run lint && npm run build             # lint + typecheck + production build
 cd app && node scripts/e2e.mjs                      # end-to-end regression suite
 ```
 
-## Documentation
+## Deployment
 
-Start with [`START-HERE.md`](START-HERE.md), then `brief/`, `research/RESOURCES.md`,
-`qa/ACCEPTANCE.md` and `handoff/STATUS.md`.
+Frontend and backend are deployed separately — see [`DEPLOY.md`](DEPLOY.md).
 
 ## License
 
-No license file yet — add one before distributing. Third-party attributions
-(Wikimedia Commons imagery, OpenStreetMap, GENKUB by `@kubrakgv`, CC BY 4.0) are recorded
-in `handoff/STATUS.md` and in-app on the sources page.
+No license file yet — add one before distributing. Third-party attributions (OpenStreetMap,
+satellite imagery providers, panorama and 3D assets) are recorded on the in-app *Data & Sources*
+page and in `handoff/STATUS.md`.
