@@ -7,6 +7,7 @@ import { useApp } from '../lib/store'
 import { usePrefs } from '../lib/prefs'
 import { FieldNotebook } from '../components/FieldNotebook'
 import './conditions.css'
+import { asset } from '../lib/asset'
 
 interface Reading {
   month: number
@@ -56,7 +57,7 @@ export function ConditionsPage() {
   }
   return <div className="condition-page">
     <header className="condition-mast">
-      {selected?.panorama && <img src={selected.panorama} alt="" />}
+      {selected?.panorama && <img src={asset(selected.panorama)} alt="" />}
       <div><h1>{t('conditions.title')}</h1><p>{t('conditions.lead')}</p></div>
     </header>
     <div className="condition-layout">

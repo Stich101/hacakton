@@ -28,6 +28,7 @@ import { AnimatedNumber } from '../components/KineticUI'
 import { openOfficialAuditPdf } from '../lib/pdfReport'
 import { usePrefs } from '../lib/prefs'
 import { useApp } from '../lib/store'
+import { asset } from '../lib/asset'
 
 const EarthSatelliteHero3D = lazy(() =>
   import('../components/three/EarthSatelliteHero3D').then((m) => ({ default: m.EarthSatelliteHero3D })),
@@ -356,7 +357,7 @@ export function HomePage({ coverReady }: { coverReady: boolean }) {
             {gallery.map(item => (
               <button key={item.id} type="button" className="atlas-frame" data-testid={`photo-biome-${item.id}`}
                 onClick={() => openZone360(item.id)}>
-                <img src={item.panorama} alt="" loading="lazy" />
+                <img src={asset(item.panorama)} alt="" loading="lazy" />
                 <span className="atlas-frame-tag"><Compass size={14} /> 360°</span>
                 <span className="atlas-frame-label"><small>{item.province}</small><strong>{item.name}</strong></span>
                 <ArrowUpRight className="atlas-frame-arrow" size={20} />

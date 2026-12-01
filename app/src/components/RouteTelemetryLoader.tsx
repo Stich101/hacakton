@@ -3,6 +3,7 @@ import { Aperture, Compass, Crosshair, Layers3 } from 'lucide-react'
 import { useLocation } from 'react-router-dom'
 import { useApp } from '../lib/store'
 import { usePrefs } from '../lib/prefs'
+import { asset } from '../lib/asset'
 
 const pages: Record<string, string> = {
   '/': 'nav.overview', '/map': 'nav.map', '/field': 'nav.field', '/vision': 'nav.vision',
@@ -50,7 +51,7 @@ export function RouteTelemetryLoader() {
   return (
     <div className="atlas-transit" data-vertical={pathname === '/field' || pathname === '/vision'} ref={ref} aria-hidden="true" data-testid="route-telemetry-loader">
       {[0, 1].map(i => <div className="transit-leaf" key={i}>
-        <div className="transit-plate">{station?.panorama && <img src={station.panorama} alt="" />}<i /></div>
+        <div className="transit-plate">{station?.panorama && <img src={asset(station.panorama)} alt="" />}<i /></div>
       </div>)}
       <div className="transit-lock"><Icon size={25} strokeWidth={1.3} /><strong>{t(pages[pathname] ?? 'nav.overview')}</strong></div>
     </div>

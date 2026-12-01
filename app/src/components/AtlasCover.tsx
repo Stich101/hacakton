@@ -4,6 +4,7 @@ import { useNavigate } from 'react-router-dom'
 import { NdviSparkline } from './NdviSparkline'
 import { useApp } from '../lib/store'
 import { usePrefs } from '../lib/prefs'
+import { asset } from '../lib/asset'
 
 const formatCoordinate = (n: number, positive: string, negative: string) =>
   `${Math.abs(n).toFixed(2)}°${n >= 0 ? positive : negative}`
@@ -16,7 +17,7 @@ export function AtlasCover({ ready }: { ready: boolean }) {
   const position = stations.findIndex(p => p.id === selectedId)
   const station = stations[position]
   const [failedPhoto, setFailedPhoto] = useState('')
-  const photo = station?.panorama
+  const photo = asset(station?.panorama)
   const changingMonth = Boolean(index && index.month_index !== monthIndex)
   const [photoVisible, setPhotoVisible] = useState(true)
   const [cover, setCover] = useState<HTMLElement | null>(null)
